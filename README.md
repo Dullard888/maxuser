@@ -1,66 +1,68 @@
+<div align="center">
+
 # MaxUser
 
-**Unofficial TypeScript client library for MAX user accounts.**
+Неофициальная клиентская библиотека для мессенджера MAX на TypeScript
 
-MaxUser is an independent, community-maintained project. It is not affiliated with or endorsed by MAX or VK. The user-account protocol is undocumented and may change without notice.
+![В разработке](https://img.shields.io/badge/%D0%92_%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B5-D97706?style=for-the-badge)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 
-> Current status: architecture + transport foundation. No claim of verified live authentication or full API compatibility yet.
+</div>
 
-## Goals
+> [!WARNING]
+> Проект находится на ранней стадии разработки. Библиотека пока не готова к использованию. Интерфейсы и структура проекта могут изменяться.
 
-- TypeScript-first, Node.js 20+
-- User-account sessions (never commit credentials/session files)
-- WebSocket transport behind a replaceable protocol adapter
-- Typed messages, chats, contacts and events
-- Explicit opt-in for actions that send, edit, delete or manage content
-- Tests based on sanitized fixtures; live protocol tests are opt-in
+## О проекте
 
-## Install (development)
+MaxUser — библиотека для программного взаимодействия с мессенджером MAX через пользовательский аккаунт. Проект разрабатывается на TypeScript.
 
-```bash
-npm install
-npm run typecheck
-npm run build
-```
+В отличие от библиотек для ботов, MaxUser ориентирован на работу с пользовательской сессией.
 
-## Planned public API
+Проект не связан с официальными разработчиками MAX.
 
-```ts
-import { MaxClient } from "maxuser";
+## Возможности
 
-const client = new MaxClient({
-  session: process.env.MAXUSER_SESSION,
-});
+Планируемые направления разработки:
 
-client.on("message", (message) => {
-  console.log(message.text);
-});
+- Авторизация и управление пользовательской сессией.
+- Получение информации о собственном аккаунте.
+- Получение списка доступных чатов.
+- Отправка и получение сообщений.
+- Получение истории переписки.
+- Обработка событий в реальном времени.
+- Восстановление соединения и обработка ошибок.
 
-// Authentication and transport handshake are being implemented and verified.
-// await client.start();
-```
+Перечисленные возможности не являются заявлением о наличии работающей реализации.
 
-## Project status
+## Текущее состояние
 
-| Area | Status |
-|---|---|
-| Public client API and typed models | scaffold |
-| WebSocket transport abstraction | scaffold |
-| Protocol envelope and request correlation | scaffold |
-| Authentication flow | research required |
-| Session persistence/encryption | planned |
-| Chats/messages/events | planned |
-| Media | planned |
-| Group/member management | planned |
-| Live compatibility tests | not yet verified |
+Проект находится на стадии начального каркаса. Работоспособность взаимодействия с MAX ещё предстоит подтвердить интеграционными тестами.
 
-## Security
+## Планы разработки
 
-- Use only accounts and sessions you own or are authorized to operate.
-- Never paste access tokens, SMS codes, passwords or session exports into issues.
-- Session persistence will be opt-in and protected; raw secrets must not be logged.
-- Respect service rules, user privacy and applicable law.
+- [ ] Проверить сборку и существующий каркас библиотеки.
+- [ ] Реализовать и протестировать авторизацию.
+- [ ] Добавить безопасное хранение и восстановление сессий.
+- [ ] Реализовать работу с сообщениями и чатами.
+- [ ] Добавить обработку событий и восстановление соединения.
+- [ ] Подготовить автоматические тесты и проверку сборки в GitHub Actions.
+- [ ] Подготовить документацию и примеры использования.
+- [ ] Выпустить первую предварительную версию.
 
-## Research sources
+## Установка и документация
 
-See [`docs/RESEARCH.md`](docs/RESEARCH.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+Инструкция по установке и примеры использования будут добавлены после проверки сборки и реализации базовых функций. Стабильная версия библиотеки пока не выпущена.
+
+## Участие в разработке
+
+Предложения по развитию проекта и сообщения об ошибках можно оставлять в разделе задач GitHub. Перед отправкой запроса на слияние с крупными изменениями желательно обсудить их в соответствующей задаче.
+
+Не публикуйте токены, данные сессий, содержимое личных переписок и другие конфиденциальные данные в задачах, примерах или коммитах.
+
+## Использование
+
+Библиотека предназначена для работы с собственным аккаунтом и данными, к которым пользователь имеет разрешённый доступ. При использовании необходимо соблюдать правила платформы и ограничения её интерфейсов.
+
+## Лицензия
+
+[Лицензия MIT](LICENSE).
